@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Directory - Interactive Map</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet CSS for Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-hotel"></i> Hotel Directory</h1>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search hotels...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Side - Hotel List -->
+            <div class="hotel-list-section">
+                <h2><i class="fas fa-list"></i> Hotels List</h2>
+                <div class="hotel-list" id="hotel-list">
+                    <!-- Hotel items will be loaded here by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Middle - Hotel Details -->
+            <div class="details-section">
+                <h2><i class="fas fa-info-circle"></i> Hotel Details</h2>
+                <div class="hotel-details" id="hotel-details">
+                    <div class="no-selection">
+                        <i class="fas fa-hand-point-left fa-3x"></i>
+                        <p>Select a hotel from the list to see details</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Map -->
+            <div class="map-section">
+                <div class="map-header">
+                    <h2><i class="fas fa-map-marked-alt"></i> Location Map</h2>
+                    <button id="toggle-map" class="map-toggle-btn">
+                        <i class="fas fa-expand-alt"></i> Full Screen
+                    </button>
+                </div>
+                <div id="map"></div>
+                <div class="map-controls">
+                    <button id="zoom-in" class="map-btn"><i class="fas fa-search-plus"></i></button>
+                    <button id="zoom-out" class="map-btn"><i class="fas fa-search-minus"></i></button>
+                    <button id="reset-map" class="map-btn"><i class="fas fa-globe-americas"></i> Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Icon for Mobile -->
+        <button id="mobile-map-icon" class="mobile-map-icon">
+            <i class="fas fa-map"></i>
+        </button>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 Hotel Directory | Made with JavaScript</p>
+            <div class="stats">
+                <span id="hotel-count">0 hotels loaded</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript Files -->
+    <!-- Leaflet JS for Map -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
